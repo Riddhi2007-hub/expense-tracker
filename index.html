@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-aurora="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spendly — Your Personal Expense Tracker</title>
+  <meta name="description" content="Track your expenses smartly with real-time currency conversion and beautiful analytics. Stay on top of your money with Spendly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       AUTH SCREEN
+  ══════════════════════════════════════ -->
+  <div id="auth-screen">
+    <div class="aurora-bg">
+      <div class="aurora aurora-1"></div>
+      <div class="aurora aurora-2"></div>
+      <div class="aurora aurora-3"></div>
+      <div class="aurora aurora-4"></div>
+    </div>
+    <div class="auth-container glass-card">
+      <div class="auth-logo">
+        <div class="logo-icon-wrap">💰</div>
+        <span class="logo-text">Spendly</span>
+      </div>
+      <p class="auth-tagline">Your money, beautifully tracked ✨</p>
+
+      <!-- Login Form -->
+      <div id="login-form" class="auth-form active">
+        <h2 class="form-title">Welcome back! 👋</h2>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📧</span>
+            <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔑</span>
+            <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)" title="Toggle password">👁️</button>
+          </div>
+        </div>
+        <div id="login-error" class="form-error" role="alert"></div>
+        <button class="btn-primary full-width" onclick="handleLogin()" id="login-btn">
+          <span>Sign In</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="switchForm('register'); return false;">Create one! 🌟</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" class="auth-form">
+        <h2 class="form-title">Create account ✨</h2>
+        <div class="form-group">
+          <label for="reg-name">Your Name</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input type="text" id="reg-name" placeholder="Alex Johnson" autocomplete="name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📧</span>
+            <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔑</span>
+            <input type="password" id="reg-password" placeholder="Min 6 characters" autocomplete="new-password">
+            <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)" title="Toggle password">👁️</button>
+          </div>
+        </div>
+        <div id="register-error" class="form-error" role="alert"></div>
+        <button class="btn-primary full-width" onclick="handleRegister()" id="register-btn">
+          <span>Create Account</span>
+          <span class="btn-arrow">✨</span>
+        </button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="switchForm('login'); return false;">Sign in! →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MAIN APP SCREEN
+  ══════════════════════════════════════ -->
+  <div id="app-screen" class="hidden">
+    <!-- Aurora Background -->
+    <div class="aurora-bg">
+      <div class="aurora aurora-1"></div>
+      <div class="aurora aurora-2"></div>
+      <div class="aurora aurora-3"></div>
+      <div class="aurora aurora-4"></div>
+    </div>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- ── Sidebar (Desktop + Mobile Drawer) ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon-wrap small">💰</div>
+        <span class="logo-text">Spendly</span>
+      </div>
+
+      <nav class="sidebar-nav" role="navigation" aria-label="Main navigation">
+        <a href="#" class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard'); return false;" id="nav-dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+          <span class="nav-indicator"></span>
+        </a>
+        <a href="#" class="nav-item" data-page="expenses" onclick="navigateTo('expenses'); return false;" id="nav-expenses">
+          <span class="nav-icon">💳</span>
+          <span class="nav-label">Expenses</span>
+          <span class="nav-indicator"></span>
+        </a>
+        <a href="#" class="nav-item" data-page="analytics" onclick="navigateTo('analytics'); return false;" id="nav-analytics">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Analytics</span>
+          <span class="nav-indicator"></span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings" onclick="navigateTo('settings'); return false;" id="nav-settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+          <span class="nav-indicator"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebar-avatar">A</div>
+          <div class="user-info-text">
+            <span class="user-name" id="sidebar-name">Loading...</span>
+            <span class="user-email" id="sidebar-email">...</span>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="handleLogout()" id="logout-btn">
+          <span>🚪</span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <main class="main-content" id="main-content">
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()" aria-label="Toggle menu" title="Toggle sidebar">
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+        </button>
+        <h1 class="top-bar-title" id="page-title">Dashboard</h1>
+        <div class="top-bar-right">
+          <button class="currency-badge" onclick="navigateTo('settings'); return false;" title="Change currency">
+            <span id="top-currency-flag">🇺🇸</span>
+            <span id="top-currency-code">USD</span>
+          </button>
+          <div class="user-avatar avatar-sm" id="top-avatar">A</div>
+        </div>
+      </header>
+
+      <!-- ────────────────────────────────────
+           PAGE: DASHBOARD
+      ──────────────────────────────────── -->
+      <section id="page-dashboard" class="page active">
+        <div class="page-header">
+          <div>
+            <h2 class="greeting" id="greeting-text">Hey there! 👋</h2>
+            <p class="page-subtitle" id="current-datetime">Loading...</p>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+          <div class="summary-card gradient-card-1" id="card-total">
+            <div class="summary-card-icon">💸</div>
+            <div class="summary-card-body">
+              <span class="summary-label">Total Spent</span>
+              <span class="summary-value"><span id="total-spent">0.00</span></span>
+              <span class="summary-sub" id="total-currency-label">USD</span>
+            </div>
+          </div>
+          <div class="summary-card gradient-card-2" id="card-month">
+            <div class="summary-card-icon">📅</div>
+            <div class="summary-card-body">
+              <span class="summary-label">This Month</span>
+              <span class="summary-value"><span id="month-spent">0.00</span></span>
+              <span class="summary-sub" id="month-currency-label">USD</span>
+            </div>
+          </div>
+          <div class="summary-card gradient-card-3" id="card-category">
+            <div class="summary-card-icon" id="top-cat-icon">🏆</div>
+            <div class="summary-card-body">
+              <span class="summary-label">Top Category</span>
+              <span class="summary-value" id="top-category">None</span>
+              <span class="summary-sub">this month</span>
+            </div>
+          </div>
+          <div class="summary-card gradient-card-4" id="card-count">
+            <div class="summary-card-icon">📝</div>
+            <div class="summary-card-body">
+              <span class="summary-label">Transactions</span>
+              <span class="summary-value" id="tx-count">0</span>
+              <span class="summary-sub">total entries</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+          <div class="glass-card recent-card">
+            <div class="card-header-row">
+              <h3>Recent Expenses</h3>
+              <a href="#" class="see-all-link" onclick="navigateTo('expenses'); return false;">See all →</a>
+            </div>
+            <div class="recent-list" id="recent-expenses">
+              <div class="empty-state">
+                <div class="empty-icon">🎉</div>
+                <p>No expenses yet!<br><span>Tap + to add your first one</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card chart-preview-card">
+            <div class="card-header-row">
+              <h3>By Category</h3>
+              <span class="card-badge" id="donut-period-label">This Month</span>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="donut-chart-main" width="220" height="220"></canvas>
+              <div class="donut-center-text" id="donut-center">
+                <span class="donut-total" id="donut-total-val">0</span>
+                <span class="donut-label">expenses</span>
+              </div>
+            </div>
+            <div class="donut-legend" id="donut-legend-main"></div>
+        </div>
+
+        <!-- Spending Rankings -->
+        <div class="glass-card ranking-card">
+          <div class="card-header-row">
+            <h3>🏆 Spending Rankings</h3>
+            <span class="card-badge" id="ranking-period">All Time</span>
+          </div>
+          <div class="ranking-list" id="ranking-list">
+            <div class="empty-state">
+              <div class="empty-icon">🏆</div>
+              <p>No rankings yet!<br><span>Add expenses to see where your money goes</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ────────────────────────────────────
+           PAGE: EXPENSES
+      ──────────────────────────────────── -->
+      <section id="page-expenses" class="page">
+        <div class="page-header">
+          <div>
+            <h2>My Expenses 💳</h2>
+            <p class="page-subtitle">Track every penny with ease</p>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="glass-card filter-bar">
+          <div class="filter-row">
+            <div class="search-wrapper">
+              <span class="search-icon-inside">🔍</span>
+              <input type="text" id="search-input" placeholder="Search expenses..." oninput="filterExpenses()" autocomplete="off">
+              <button class="clear-search" id="clear-search-btn" onclick="clearSearch()" title="Clear search">✕</button>
+            </div>
+            <div class="filter-controls">
+              <select id="filter-category" onchange="filterExpenses()" class="filter-select" title="Filter by category">
+                <option value="">All Categories</option>
+                <option value="food">🍕 Food</option>
+                <option value="transport">🚗 Transport</option>
+                <option value="entertainment">🎮 Entertainment</option>
+                <option value="health">🏥 Health</option>
+                <option value="shopping">🛍️ Shopping</option>
+                <option value="education">📚 Education</option>
+                <option value="housing">🏠 Housing</option>
+                <option value="travel">✈️ Travel</option>
+                <option value="utilities">💡 Utilities</option>
+                <option value="other">💰 Other</option>
+              </select>
+              <select id="filter-sort" onchange="filterExpenses()" class="filter-select" title="Sort expenses">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Amount</option>
+                <option value="lowest">Lowest Amount</option>
+              </select>
+            </div>
+          </div>
+          <div class="active-filters" id="active-filters"></div>
+        </div>
+
+        <!-- Expense List -->
+        <div class="expense-list" id="expense-list" role="list">
+          <div class="empty-state full-empty">
+            <div class="empty-icon">💰</div>
+            <p>No expenses found.<br><span>Click the + button to add one!</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ────────────────────────────────────
+           PAGE: ANALYTICS
+      ──────────────────────────────────── -->
+      <section id="page-analytics" class="page">
+        <div class="page-header">
+          <div>
+            <h2>Analytics 📊</h2>
+            <p class="page-subtitle">Understand your spending habits</p>
+          </div>
+        </div>
+
+        <div class="analytics-layout">
+          <div class="glass-card analytics-chart-card wide-card">
+            <div class="card-header-row">
+              <h3>Monthly Spending Trend</h3>
+              <span class="card-badge">Last 6 months</span>
+            </div>
+            <div class="bar-chart-wrap">
+              <canvas id="bar-chart" width="700" height="280"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card analytics-chart-card">
+            <div class="card-header-row">
+              <h3>Category Breakdown</h3>
+              <span class="card-badge" id="analytics-period">All Time</span>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="donut-chart-analytics" width="220" height="220"></canvas>
+              <div class="donut-center-text">
+                <span class="donut-total" id="analytics-total-val">0</span>
+                <span class="donut-label">expenses</span>
+              </div>
+            </div>
+            <div class="donut-legend" id="donut-legend-analytics"></div>
+          </div>
+
+          <div class="glass-card analytics-stats-card">
+            <div class="card-header-row">
+              <h3>Quick Stats ⚡</h3>
+            </div>
+            <div class="stats-grid" id="quick-stats">
+              <div class="stat-item">
+                <span class="stat-icon">📊</span>
+                <div>
+                  <span class="stat-label">Average / Month</span>
+                  <span class="stat-value" id="stat-avg">0.00</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <span class="stat-icon">🔥</span>
+                <div>
+                  <span class="stat-label">Biggest Expense</span>
+                  <span class="stat-value" id="stat-max">0.00</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <span class="stat-icon">💸</span>
+                <div>
+                  <span class="stat-label">Avg Per Transaction</span>
+                  <span class="stat-value" id="stat-avg-tx">0.00</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <span class="stat-icon">📅</span>
+                <div>
+                  <span class="stat-label">Active Months</span>
+                  <span class="stat-value" id="stat-months">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ────────────────────────────────────
+           PAGE: SETTINGS
+      ──────────────────────────────────── -->
+      <section id="page-settings" class="page">
+        <div class="page-header">
+          <div>
+            <h2>Settings ⚙️</h2>
+            <p class="page-subtitle">Customize your experience</p>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <!-- Currency Settings -->
+          <div class="glass-card settings-card">
+            <div class="settings-card-header">
+              <span class="settings-card-icon">💱</span>
+              <h3>Currency Preferences</h3>
+            </div>
+            <div class="form-group">
+              <label>Home Currency</label>
+              <p class="settings-hint">All expenses will be shown in this currency</p>
+              <div class="currency-search-group">
+                <div class="input-wrapper">
+                  <span class="input-icon">🔍</span>
+                  <input type="text" id="currency-search" placeholder="Search by name or code..." oninput="filterCurrencies()" autocomplete="off">
+                </div>
+                <div class="currency-dropdown hidden" id="currency-dropdown"></div>
+              </div>
+              <div class="selected-currency-display" id="selected-currency-display">
+                <span class="sel-flag" id="sel-currency-flag">🇺🇸</span>
+                <span class="sel-info">
+                  <strong id="sel-currency-code">USD</strong>
+                  <small id="sel-currency-name">US Dollar</small>
+                </span>
+              </div>
+            </div>
+            <div class="rate-info-box">
+              <div class="rate-status">
+                <span class="live-dot"></span>
+                <span id="rate-last-updated">Fetching latest rates...</span>
+              </div>
+              <button class="refresh-rates-btn" onclick="refreshRates()" id="refresh-btn" title="Refresh exchange rates">
+                <span class="refresh-icon">🔄</span> Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Profile Settings -->
+          <div class="glass-card settings-card">
+            <div class="settings-card-header">
+              <span class="settings-card-icon">👤</span>
+              <h3>Profile</h3>
+            </div>
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar-big" id="profile-avatar">A</div>
+            </div>
+            <div class="form-group">
+              <label for="settings-name">Display Name</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="settings-name" placeholder="Your name" autocomplete="name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="settings-email">Email</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📧</span>
+                <input type="email" id="settings-email" placeholder="Email" disabled>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="saveProfile()" id="save-profile-btn">
+              Save Changes ✨
+            </button>
+          </div>
+
+          <!-- Appearance Settings -->
+          <div class="glass-card settings-card">
+            <div class="settings-card-header">
+              <span class="settings-card-icon">🎨</span>
+              <h3>Appearance</h3>
+            </div>
+            <div class="appearance-row">
+              <span>Theme</span>
+              <div class="theme-toggle-group">
+                <span class="theme-opt">🌙 Dark</span>
+                <label class="toggle-switch" title="Toggle theme">
+                  <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+                  <span class="toggle-slider"></span>
+                </label>
+                <span class="theme-opt">☀️ Light</span>
+              </div>
+            </div>
+            <div class="aurora-picker-section">
+              <label>Background Palette</label>
+              <div class="aurora-options">
+                <button class="aurora-opt active" data-aurora="purple" onclick="setAuroraTheme('purple')" title="Purple Aurora">
+                  <span class="aurora-preview purple-prev"></span>
+                  <span>Cosmic</span>
+                </button>
+                <button class="aurora-opt" data-aurora="ocean" onclick="setAuroraTheme('ocean')" title="Ocean Aurora">
+                  <span class="aurora-preview ocean-prev"></span>
+                  <span>Ocean</span>
+                </button>
+                <button class="aurora-opt" data-aurora="sunset" onclick="setAuroraTheme('sunset')" title="Sunset Aurora">
+                  <span class="aurora-preview sunset-prev"></span>
+                  <span>Sunset</span>
+                </button>
+                <button class="aurora-opt" data-aurora="forest" onclick="setAuroraTheme('forest')" title="Forest Aurora">
+                  <span class="aurora-preview forest-prev"></span>
+                  <span>Forest</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="glass-card settings-card danger-card">
+            <div class="settings-card-header">
+              <span class="settings-card-icon">⚠️</span>
+              <h3>Danger Zone</h3>
+            </div>
+            <p class="settings-hint">These actions are irreversible. Please be careful.</p>
+            <button class="btn-danger" onclick="confirmClearData()">🗑️ Clear All My Data</button>
+          </div>
+        </div>
+      </section>
+
+    </main><!-- /main-content -->
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav" role="navigation" aria-label="Bottom navigation">
+      <a href="#" class="bottom-nav-item active" data-page="dashboard" onclick="navigateTo('dashboard'); return false;" id="bnav-dashboard">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+      </a>
+      <a href="#" class="bottom-nav-item" data-page="expenses" onclick="navigateTo('expenses'); return false;" id="bnav-expenses">
+        <span class="bnav-icon">💳</span>
+        <span class="bnav-label">Expenses</span>
+      </a>
+      <!-- FAB Spacer -->
+      <div class="bnav-fab-spacer"></div>
+      <a href="#" class="bottom-nav-item" data-page="analytics" onclick="navigateTo('analytics'); return false;" id="bnav-analytics">
+        <span class="bnav-icon">📊</span>
+        <span class="bnav-label">Analytics</span>
+      </a>
+      <a href="#" class="bottom-nav-item" data-page="settings" onclick="navigateTo('settings'); return false;" id="bnav-settings">
+        <span class="bnav-icon">⚙️</span>
+        <span class="bnav-label">Settings</span>
+      </a>
+    </nav>
+
+    <!-- FAB — Add Expense -->
+    <button class="fab" id="fab" onclick="openAddExpense()" title="Add new expense" aria-label="Add expense">
+      <span class="fab-plus">+</span>
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODAL: ADD / EDIT EXPENSE
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="expense-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="modal-card" id="expense-modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title-text">Add Expense ✨</h2>
+        <button class="modal-close-btn" onclick="closeExpenseModal()" aria-label="Close">✕</button>
+      </div>
+      <form id="expense-form" onsubmit="saveExpense(event)" novalidate>
+        <input type="hidden" id="expense-edit-id" value="">
+
+        <div class="form-group">
+          <label for="exp-description">Description *</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📝</span>
+            <input type="text" id="exp-description" placeholder="What did you spend on?" maxlength="100" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="exp-amount">Amount *</label>
+            <div class="input-wrapper">
+              <span class="input-icon amount-currency-symbol" id="exp-currency-symbol">$</span>
+              <input type="number" id="exp-amount" placeholder="0.00" step="0.01" min="0.01" required oninput="updateConversionPreview()">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="exp-currency">Currency</label>
+            <select id="exp-currency" onchange="onExpCurrencyChange()" class="styled-select">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Live conversion preview -->
+        <div class="conversion-preview" id="conversion-preview">
+          <span class="conversion-icon">⇄</span>
+          <span id="conversion-text">Enter an amount to see conversion</span>
+        </div>
+
+        <div class="form-group">
+          <label>Category *</label>
+          <div class="category-grid" id="category-grid" role="group" aria-label="Expense category">
+            <button type="button" class="cat-btn active" data-cat="food"          onclick="selectCategory(this)">🍕<span>Food</span></button>
+            <button type="button" class="cat-btn"        data-cat="transport"     onclick="selectCategory(this)">🚗<span>Transport</span></button>
+            <button type="button" class="cat-btn"        data-cat="entertainment" onclick="selectCategory(this)">🎮<span>Fun</span></button>
+            <button type="button" class="cat-btn"        data-cat="health"        onclick="selectCategory(this)">🏥<span>Health</span></button>
+            <button type="button" class="cat-btn"        data-cat="shopping"      onclick="selectCategory(this)">🛍️<span>Shopping</span></button>
+            <button type="button" class="cat-btn"        data-cat="education"     onclick="selectCategory(this)">📚<span>Education</span></button>
+            <button type="button" class="cat-btn"        data-cat="housing"       onclick="selectCategory(this)">🏠<span>Housing</span></button>
+            <button type="button" class="cat-btn"        data-cat="travel"        onclick="selectCategory(this)">✈️<span>Travel</span></button>
+            <button type="button" class="cat-btn"        data-cat="utilities"     onclick="selectCategory(this)">💡<span>Utilities</span></button>
+            <button type="button" class="cat-btn"        data-cat="other"         onclick="selectCategory(this)">💰<span>Other</span></button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="exp-date">Date *</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📅</span>
+            <input type="date" id="exp-date" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="exp-note">Note <span class="optional-tag">(optional)</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon">💬</span>
+            <input type="text" id="exp-note" placeholder="Any extra details?" maxlength="200">
+          </div>
+        </div>
+
+        <div class="form-error" id="expense-form-error" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeExpenseModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="expense-save-btn">
+            <span id="expense-save-label">Save Expense ✨</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODAL: DELETE CONFIRM
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="delete-modal" role="dialog" aria-modal="true">
+    <div class="modal-card small-modal">
+      <div class="modal-header">
+        <h2>Delete this expense? 🗑️</h2>
+        <button class="modal-close-btn" onclick="closeDeleteModal()" aria-label="Close">✕</button>
+      </div>
+      <p class="delete-warning">This action can't be undone. Are you sure you want to delete this expense?</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn-danger" onclick="confirmDelete()" id="confirm-delete-btn">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="currency.js"></script>
+  <script src="auth.js"></script>
+  <script src="expenses.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
